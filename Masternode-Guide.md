@@ -55,6 +55,8 @@ The Docker container deployment has been scripted. You will need the RPC user id
    ```
 1. Enter the values as needed, or press enter to use the defaults.
 
+   ![create masternode script](https://imgur.com/Oh1KMMo.png)
+
 Once the script completes a new directory will be created under `~/esco/<mn-name-entered>`. If any values need to be modified in the `Escrow.conf` file, it can be found in this directory. 
 
 To view the status of the deployed Docker container masternode use these docker commands. 
@@ -78,4 +80,4 @@ All that's left is creating the MN from the Windows Escrow Wallet UI.
    ![masternode create](https://imgur.com/Hv1rVfG.png)
 1. Press **Update** and **Start**
 
-At this point you should see Masternode started successfully. If not, look at some of the docker commands to debug the status of your masternode. 
+At this point you should see Masternode started successfully and Masternode is Running in the My Masternodes list. If not, look at some of the docker commands to debug the status of your masternode. 
