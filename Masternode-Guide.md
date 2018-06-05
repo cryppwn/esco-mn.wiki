@@ -30,8 +30,8 @@ You'll need to do a few things on your Windows control wallet to get started.
    Copy the output and index, you'll need this later.  
 
 ### Modify Escrow.conf
-1. Open the File Explorer and enable [visibility for Hidden Folders](http://bfy.tw/IS8T)
-1. Paste this into the address bar `%appdata%/Escrow/Escrow.conf`. It should ask you how you want to open this file, just use Notepad or any text editor.
+1. Open the Windows File Explorer and paste this into the address bar `%appdata%/Escrow/`
+1. Open `Escrow.conf`. It should ask you how you want to open this file, just use Notepad or any text editor.
 1. Update the file to look more like this:
    ```
    rpcuser=SomeUserName
