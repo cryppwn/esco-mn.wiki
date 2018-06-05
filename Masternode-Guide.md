@@ -77,7 +77,7 @@ All that's left is creating the MN from the Windows Escrow Wallet UI.
 1. Go to the **Masternodes** tab and over to **My Masternodes** then click **Create**.
 1. Fill in the details based on the values you copied earlier
 
-   ![masternode create](https://imgur.com/J34CRX2.png)
+   ![masternode create](https://imgur.com/Omxz0Hb.png)
 1. Press **Update** and **Start**
 
 At this point you should see Masternode started successfully. If not, look at some of the docker commands to debug the status of your masternode. 
