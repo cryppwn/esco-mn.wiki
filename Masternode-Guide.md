@@ -53,7 +53,7 @@ The Docker container deployment has been scripted. You will need the RPC user id
 
 1. Run the `create_masternode` script
    ```
-   source <(curl -s https://raw.githubusercontent.com/cryppwn/esco-mn/master/create_masternode.sh)
+   bash <(curl -s https://raw.githubusercontent.com/cryppwn/esco-mn/master/create_masternode.sh)
    ```
 1. Enter the values as needed, or press enter to use the defaults.
 
