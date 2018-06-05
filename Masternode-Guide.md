@@ -16,19 +16,68 @@ You'll need to do a few things on your Windows control wallet to get started.
    ```
    Copy this down for later use and close the Console.
 1. Go to the **Receive** tab and create a new address where you will send the 1500 ESCO payment for the MN
+
    ![Masternode Address](https://i.imgur.com/XWParHF.png)
+
    Right click on the new address and press **Copy Address**
 1. Go to **Send** tab and paste the Address into the **Pay To** field. The **Label** field will automatically populate. Send exactly 1500 ESCO to this address.
    **Note:** If you are running other masternodes through this wallet, make sure to enable Coin Control Features and specify inputs that are not already being used in another MN. 
 1. Go to the transactions tab and wait for 10 confirmations on your sent payment.
+1. **Help -> Debug Window -> Console** and type
+   ```
+   masternode outputs
+   ```
+   Copy the output and index, you'll need this later.  
 
 ### Modify Escrow.conf
 1. Open the File Explorer and enable [visibility for Hidden Folders](http://bfy.tw/IS8T)
-1. Navigate to the [Escrow.conf](file:///%appdata%/Escrow/Escrow.conf)
+1. Paste this into the address bar `%appdata%/Escrow/Escrow.conf`. It should ask you how you want to open this file, just use Notepad or any text editor.
+1. Update the file to look more like this:
+   ```
+   rpcuser=SomeUserName
+   rpcpassword=SomeExtraLongPasswordWithNoSpecialCharacters
+   rpcallowip=127.0.0.1
+   listen=1
+   server=1
+   daemon=1
+   staking=1
+   logtimestamps=1
+   ```
+1. Restart the Escrow Wallet
 
+### Create the MN Configuration
+1. Go to the **Masternodes** tab and press the **Create** button.
 
-### Scripted MN Setup
-Run the `create_masternode.sh` setup script.
+## VPS Setup
+The Docker container deployment has been scripted. You will need the RPC user id and password you created above as well a the masternode private key generated from the `masternode genkey` command and the VPS IP address. 
+
+1. Run the `create_masternode` script
+   ```
+   source <(curl -s https://raw.githubusercontent.com/cryppwn/esco-mn/master/create_masternode.sh)
+   ```
+1. Enter the values as needed, or press enter to use the defaults.
+
+Once the script completes a new directory will be created under `~/esco/<mn-name-entered>`. If any values need to be modified in the `Escrow.conf` file, it can be found in this directory. 
+
+To view the status of the deployed Docker container masternode use these docker commands. 
+
 ```
-source <(curl -s https://raw.githubusercontent.com/cryppwn/esco-mn/master/create_masternode.sh)
+docker exec -it <mn-name-entered> ./Escrowd getmininginfo
+docker exec -it <mn-name-entered> ./Escrowd masternode status
+docker exec -it <mn-name-entered> ./Escrowd masternode debug
+docker logs --tail 500 <mn-name-entered>
 ```
+
+When the masternode has completed syncing you can now start the masternode from the Windows wallet. 
+
+## Creating & Starting the MN from the Windows Wallet
+All that's left is creating the MN from the Windows Escrow Wallet UI.
+
+1. Unlock wallet from **Settings -> Unlock Wallet** uncheck the "for staking only" 
+1. Go to the **Masternodes** tab and over to **My Masternodes** then click **Create**.
+1. Fill in the details based on the values you copied earlier
+
+   ![masternode create](https://imgur.com/J34CRX2.png)
+1. Press **Update** and **Start**
+
+At this point you should see Masternode started successfully. If not, look at some of the docker commands to debug the status of your masternode. 
