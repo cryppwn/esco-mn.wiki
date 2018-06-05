@@ -45,8 +45,6 @@ You'll need to do a few things on your Windows control wallet to get started.
    ```
 1. Restart the Escrow Wallet
 
-### Create the MN Configuration
-1. Go to the **Masternodes** tab and press the **Create** button.
 
 ## VPS Setup
 The Docker container deployment has been scripted. You will need the RPC user id and password you created above as well a the masternode private key generated from the `masternode genkey` command and the VPS IP address. 
