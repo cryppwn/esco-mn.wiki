@@ -3,7 +3,12 @@ This guide will walk through installation of an Escrow Masternode on a new VPS. 
 ## Docker Install
 On the VPS that will be running your Masternodes run the following command to install the latest release of Docker.
 ```
-curl -fsSL get.docker.com | sh` 
+curl -fsSL get.docker.com | sh
+```
+
+On Ubuntu 18.04 VPS's you may need to run the following command until Docker publishes a stable version compatible with Ubuntu 18.04. Try the first command first either way. 
+```
+curl -fsSL test.docker.com | sh
 ```
 
 ## Windows Control Wallet Setup
