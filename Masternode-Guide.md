@@ -73,7 +73,7 @@ docker exec -it <mn-name-entered> ./Escrowd masternode debug
 docker logs --tail 500 <mn-name-entered>
 ```
 
-When the masternode has completed syncing you can now start the masternode from the Windows wallet. 
+When the masternode has completed syncing you can now start the masternode from the Windows wallet. You can check the sync status by running the above `getmininginfo` command. When the `blocks` value is stable and only increases once every minute or so, your masternode is synced. 
 
 ## Creating & Starting the MN from the Windows Wallet
 All that's left is creating the MN from the Windows Escrow Wallet UI.
