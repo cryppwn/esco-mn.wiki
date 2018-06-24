@@ -20,4 +20,4 @@ If you ran the `create_masternode.sh` script, all you'll need to do is copy the 
 cp -R ~/esco/<existing-mn-name> ~/esco/<new-name>
 ```
 
-Then run the `create_masternode.sh script and fill in the values to launch another docker container for the new masternode. Ensure you name the new masternode the same value as you set above for `<new-name>`.
+Then run the `create_masternode.sh` script and fill in the values to launch another docker container for the new masternode. Ensure you name the new masternode the same value as you set above for `<new-name>`.
