@@ -1,10 +1,11 @@
 Using the docker container approach, you can run multiple masternodes on the same VPS. 
 
 ## Requirements
+- Have about 256MB free RAM per new container OR [Add swap space](Adding-Swap)
 - Use the same `rpcuser` and `rpcpassword` as all other masternodes controlled by the same local wallet
-- Have about 256MB free ram per new container
 - Use different ports for each masternode container 
 - Have enough disk space for another copy of the blockchain
+
 
 If you used the default ports 7001 and 8001 for your first masternode container, use ports 7002 and 8002 for your second container and so on. 
 
