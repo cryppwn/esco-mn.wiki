@@ -1,1 +1,1 @@
-If these guides were helpful to you, feel free to tip me at EJyfe82mKTw6aFDvH2KkBEwvkH5RyaDp8t
+If these guides were helpful to you, tips are appreciated at EJyfe82mKTw6aFDvH2KkBEwvkH5RyaDp8t
