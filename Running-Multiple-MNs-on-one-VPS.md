@@ -1,5 +1,17 @@
-**NOTE** This doc needs updating, for now just use the `create_masternode.sh` script for each new MN... it'll just take a little while longer to download the full ESCO blockchain.
+Using the docker container approach, you can run multiple masternodes on the same VPS. 
 
+## Requirements
+- Use the same `rpcuser` and `rpcpassword` as all other masternodes controlled by the same local wallet
+- Have about 256MB free ram per new container
+- Use different ports for each masternode container 
+- Have enough disk space for another copy of the blockchain
+
+If you used the default ports 7001 and 8001 for your first masternode container, use ports 7002 and 8002 for your second container and so on. 
+
+## Create another MN container (from scratch - safer)
+Just run the `create_masternode.sh` script again and ensure the requirements above are met. 
+
+## Bootstrap another MN container
 When running multiple Masternodes on one VPS, you can bootstrap the new masternodes configuration by copying over the existing MN data directory. 
 
 If you ran the `create_masternode.sh` script, all you'll need to do is copy the existing masternode folder over to a new name.
@@ -8,6 +20,4 @@ If you ran the `create_masternode.sh` script, all you'll need to do is copy the 
 cp -R ~/esco/<existing-mn-name> ~/esco/<new-name>
 ```
 
-Then run the `create_masternode.sh script and fill in the values to launch another docker container for the new masternode.
-
-Ensure that you are using the same `rpcuser` and `rpcpassword` as the first masternode. Also, make sure to increment the port number assignments. If you used the default ports 7001 and 8001 for your first masternode container, use ports 7002 and 8002 for your second container and so on. 
+Then run the `create_masternode.sh script and fill in the values to launch another docker container for the new masternode. Ensure you name the new masternode the same value as you set above for `<new-name>`.
