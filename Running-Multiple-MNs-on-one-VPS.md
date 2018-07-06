@@ -4,7 +4,7 @@ Using the docker container approach, you can run multiple masternodes on the sam
 - 256MB free RAM per new container or [add swap space](Adding-Swap)
 - Use the same `rpcuser` and `rpcpassword` as all other masternodes controlled by the same local wallet
 - Use different ports for each masternode container 
-- Enough disk space for another copy of the blockchain (about 500GB per MN container at this time)
+- Enough disk space for another copy of the blockchain (about 500MB per MN container at this time, to be safe 2GB per container)
 
 If you used the default ports 7001 and 8001 for your first masternode container, use ports 7002 and 8002 for your second container and so on. 
 
